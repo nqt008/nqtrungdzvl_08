@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quốc Trung - Bio Link</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --container-bg: rgba(255, 255, 255, 0.1); --text: #ffffff; --glass-bg: rgba(255, 255, 255, 0.15); }
+        .light-mode { --container-bg: rgba(255, 255, 255, 0.5); --text: #1d1d1f; --glass-bg: rgba(0, 0, 0, 0.05); }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; transition: all 0.4s ease; }
+        body { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; overflow-x: hidden; }
+        .bg-img { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: aggressiveMove 12s ease-in-out infinite alternate; }
+        @keyframes aggressiveMove { 0% { transform: scale(1.1) translateX(-5%); } 50% { transform: scale(1.3) translateX(0%); } 100% { transform: scale(1.1) translateX(5%); } }
+        body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: -1; }
+        #particles-js { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .container { position: relative; z-index: 1; width: 100%; max-width: 450px; background: var(--container-bg); backdrop-filter: blur(25px); padding: 2.5rem; border-radius: 2.5rem; border: 1px solid rgba(255, 255, 255, 0.2); text-align: center; color: var(--text); animation: slideUp 0.8s ease-out; }
+        .theme-toggle-btn { width: 45px; height: 45px; background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.1rem; color: var(--text); margin: 0 auto 1.5rem auto; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .avatar-img { width: 120px; height: 120px; border-radius: 30px; object-fit: cover; margin: 0 auto 1rem; display: block; border: 3px solid rgba(212,175,55,0.5); animation: float 3s ease-in-out infinite; }
+        .link-button { display: flex; align-items: center; justify-content: center; padding: 1.2rem; margin: 1.5rem 0; background: var(--glass-bg); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.2); color: var(--text); text-decoration: none; border-radius: 1.8rem; font-weight: 600; gap: 12px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.3), 0 10px 20px rgba(0,0,0,0.2); }
+        .link-button:hover { background: rgba(255, 255, 255, 0.25); transform: translateY(-5px) scale(1.02); }
+        .music-widget { margin-top: 20px; border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.1); }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="dark-mode">
+    <img src="https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg" class="bg-img" alt="Rolls-Royce">
+    <div id="particles-js"></div>
+    <div class="container">
+        <div class="theme-toggle-btn" id="theme-btn" onclick="toggleTheme()">
+            <i class="fas fa-moon"></i>
+        </div>
+        <img src="https://images.pexels.com/photos/9275664/pexels-photo-9275664.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Quốc Trung" class="avatar-img">
+        <h1>Quốc Trung</h1>
+        <p style="margin-bottom: 2rem;">Trang cá nhân chính thức của mình :</p>
+        <a href="https://www.facebook.com/share/1EGNF3onTg/" class="link-button" target="_blank"><i class="fa-brands fa-facebook"></i> Facebook</a>
+        <a href="https://www.tiktok.com/@nquoctrung._08?_r=1&_t=ZS-95GIvj3rCZr" class="link-button" target="_blank"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+        <a href="https://www.instagram.com/nqtun._.08?igsh=eG5rOXRyOGF6NmIz" class="link-button" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <div class="music-widget">
+            <iframe src="https://archive.org/embed/muon-ruou-to-tinh-remix-taivideoaz" width="100%" height="30" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const btn = document.getElementById('theme-btn');
+            btn.innerHTML = document.body.classList.contains('light-mode') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        }
+        particlesJS("particles-js", { "particles": { "number": { "value": 60 }, "color": { "value": ["#FFD700", "#FF4500", "#1E90FF", "#32CD32"] }, "shape": { "type": "circle" }, "opacity": { "value": 0.5 }, "size": { "value": 4, "random": true }, "move": { "enable": true, "speed": 1 } } });
+    </script>
+</body>
+</html>
